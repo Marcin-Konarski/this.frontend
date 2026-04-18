@@ -13,7 +13,7 @@ import { NavButtons } from "../../types";
 export class Navbar {
     isLoggedIn = true;
 
-    mainButtonText = signal('marcin');
+    mainButtonText = signal('IRKA');
     isLoggedInButtons = signal(this.isLoggedIn);
 
     dropdownButtonsList: NavButtons[] = [
