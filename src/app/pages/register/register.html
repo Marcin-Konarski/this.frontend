@@ -1,3 +1,12 @@
+@if (showErrorAlert().errors) {
+    <div class="mb-4 flex flex-col gap-3">
+        <app-alert type="error" width="w-[700px]">
+          {{ showErrorAlert().message }}
+        </app-alert>
+    </div>
+}
+
+
 <form [formRoot]="registerForm" (submit)="showErrors.set(true)" novalidate class="w-full max-w-sm">
     <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
         <legend class="fieldset-legend">Create Account</legend>

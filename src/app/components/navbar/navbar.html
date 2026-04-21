@@ -24,11 +24,11 @@
 
     <div class="navbar-end">
       <div class="dropdown dropdown-end">
-        @if (isLoggedInButtons()) {
+        @if (!isLoggedIn()) {
           <a class="btn btn-ghost btn-sm rounded-xl" routerLink="login">Log In</a>
           <a class="btn btn-ghost btn-sm rounded-xl" routerLink="register">Sign Up</a>
         } @else {
-          <a class="btn btn-ghost btn-sm rounded-full" routerLink="profile">Profile</a>
+          <a class="btn btn-ghost btn-sm rounded-full" routerLink="profile">{{ username() }}</a>
         }
       </div>
     </div>

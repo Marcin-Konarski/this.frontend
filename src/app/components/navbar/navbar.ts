@@ -1,7 +1,8 @@
-import { Component, signal } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
 import { NavButtons } from "../../types";
+import { UserState } from "../../core/state/userState";
 
 
 @Component({
@@ -11,10 +12,11 @@ import { NavButtons } from "../../types";
     imports: [RouterLink],
 })
 export class Navbar {
-    isLoggedIn = true;
+    state = inject(UserState);
+    username = this.state.username;
+    isLoggedIn = this.state.isLoggedIn;
 
-    mainButtonText = signal('IRKA');
-    isLoggedInButtons = signal(this.isLoggedIn);
+    mainButtonText = signal('marcin');
 
     dropdownButtonsList: NavButtons[] = [
         {

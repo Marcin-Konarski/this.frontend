@@ -1,9 +1,13 @@
-@if (showAlert()) {
-    <div class="mb-4 flex flex-col gap-3">
-        <app-alert type="success" width="w-[700px]">
-            <strong>Successfuly created account! Please log in now.</strong>
-        </app-alert>
-    </div>
+@if (showAlert() || showErrorAlert().errors) {
+  <div class="mb-4 flex flex-col gap-3">
+    <app-alert [type]="showAlert() ? 'success' : 'error'" width="w-[700px]">
+      @if (showAlert()) {
+        Successfuly created account! Please log in now.
+      } @else {
+        {{ showErrorAlert().message }}
+      }
+    </app-alert>
+  </div>
 }
 
 

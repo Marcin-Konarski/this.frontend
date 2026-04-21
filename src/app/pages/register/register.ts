@@ -2,24 +2,29 @@ import { Component, inject, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { email, form, FormField, FormRoot, minLength, required, SchemaPathTree, validate } from '@angular/forms/signals';
 
-import { RegisterData } from "../../types";
+import { ErrorAlert, RegisterData } from "../../types";
+import { ApiService } from "../../core/http/apiService";
+import { Alert } from "../../components/alert/alert";
 
 
 @Component({
     selector: 'app-register',
     templateUrl: './register.html',
-    imports: [FormField, FormRoot],
+    imports: [FormField, FormRoot, Alert],
 })
 export class RegisterPage {
     private router = inject(Router);
+    api = inject(ApiService);
     showErrors = signal(false);
+    showErrorAlert = signal<ErrorAlert>({errors: false, message: ''});
 
-    registerModel = signal<RegisterData>({
+    registerFormData = {
         username: '',
         email: '',
         password: '',
         repeatPassword: '',
-    });
+    }
+    registerModel = signal<RegisterData>(this.registerFormData);
 
     private registerSchema(path: SchemaPathTree<RegisterData>) {
         required(path.username, {message: "Username is required"});
@@ -46,24 +51,24 @@ export class RegisterPage {
 
     async onSubmit() {
         const formData = this.registerModel();
-        console.log(formData.username, formData.email, formData.password, formData.repeatPassword);
-        
-        // TODO: Send to server
-        // const success = await apiCall(formData);
-        // if (success) {
-        if (true) {
-            this.registerForm().reset({
-                username: '',
-                email: '',
-                password: '',
-                repeatPassword: '',
-            });
+        this.showErrorAlert.set({errors: false, message: ''});
+
+        const response = await this.api.register(formData);
+        if (response?.ok) {
+            this.registerForm().reset(this.registerFormData);
             this.showErrors.set(false);
 
             this.router.navigate(['/login'], { queryParams: {
                 showAlert: true, // TODO: change this to `success` variable instead of hardcoded `true`!!!
             } });
-        }
+        } else {
+            const error = response?.error;
+            const detail = (error?.error as any)?.detail;
+            this.showErrorAlert.set({
+                errors: true,
+                message: typeof detail === "string" ? detail : (error?.message ?? "Error During Signup"),
+            });
+        };
     }
 
 
