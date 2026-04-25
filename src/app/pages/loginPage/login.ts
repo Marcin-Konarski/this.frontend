@@ -12,6 +12,9 @@ import { UserState } from "../../core/state/userState";
     selector: 'app-login',
     templateUrl: './login.html',
     imports: [FormField, FormRoot, Alert],
+    host: {
+        class: 'flex items-center justify-center min-h-[calc(100vh-64px)]'
+    }
 })
 export class LoginPage {
     private route = inject(ActivatedRoute);

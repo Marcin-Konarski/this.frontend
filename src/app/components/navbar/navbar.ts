@@ -16,22 +16,22 @@ export class Navbar {
     username = this.state.username;
     isLoggedIn = this.state.isLoggedIn;
 
-    mainButtonText = signal('marcin');
+    mainButtonText = signal('IRKA');
 
     dropdownButtonsList: NavButtons[] = [
         {
             id: 1,
-            name: "home",
+            name: "Home",
             url: "/home"
         },
         {
             id: 2,
-            name: "ble-ble",
-            url: "/ble-ble"
+            name: "Channels",
+            url: "/channels"
         },
         {
             id: 3,
-            name: "bomba",
+            name: "Bomba",
             url: "/bomba"
         },
     ];

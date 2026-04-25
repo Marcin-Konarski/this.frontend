@@ -38,4 +38,12 @@ export interface ErrorAlert {
     message: string;
 }
 
+export interface JobStatusStreamData {
+    status: string;
+    total: number;
+}
+
+export interface StartBackfillReturnData {
+    job_id: string
+}
 

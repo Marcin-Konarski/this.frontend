@@ -3,6 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { ApiResult, LoginData, LoginResponseBody, RegisterData, RegisterResponseBody } from "../../types";
 import { firstValueFrom } from "rxjs";
 
+import { StartBackfillReturnData } from "../../types";
 
 
 @Injectable({providedIn: 'root'})
@@ -10,17 +11,18 @@ export class ApiService {
     private http = inject(HttpClient);
     private baseURL = 'http://localhost:8000'
 
-    private async apiPostTemplate<TReq, TRes>(path: string, body: TReq): Promise<ApiResult<TRes>> {
+    private async apiPostTemplate<TReq, TRes>(path: string, body: TReq | null = null): Promise<ApiResult<TRes>> {
         const url = `${this.baseURL}${path}`;
 
         try {
             const response = await firstValueFrom(
                 this.http.post<TRes>(url, body, { observe: "response", timeout: 5000 })
             );
+            console.log("logging 1:\n", response)
             return { ok: true, response };
         } catch (e) {
             const error = e as HttpErrorResponse;
-            // console.log("HTTP error:", url, error.status, error.error ?? error.message);
+            console.log("logging 2:\n", url, error.status, error.error ?? error.message);
             return { ok: false, error };
         }
     };
@@ -31,6 +33,11 @@ export class ApiService {
 
     async login(body: LoginData) {
         return await this.apiPostTemplate<LoginData, LoginResponseBody>("/auth/login", body);
+    }
+
+    async startBackfill(channel_name: string) {
+        const path = `/channels/${channel_name}/backfill`;
+        return await this.apiPostTemplate<null, StartBackfillReturnData>(path);
     }
 
 }

@@ -11,6 +11,9 @@ import { Alert } from "../../components/alert/alert";
     selector: 'app-register',
     templateUrl: './register.html',
     imports: [FormField, FormRoot, Alert],
+    host: {
+        class: 'flex items-center justify-center min-h-[calc(100vh-64px)]'
+    }
 })
 export class RegisterPage {
     private router = inject(Router);
