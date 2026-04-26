@@ -20,9 +20,12 @@
         </label>
 
         <!-- `shrink-0` prevents the square button from getting compressed -->
-        <button class="btn btn-square shrink-0" (click)="addChannel()">
+        <!-- <button class="btn btn-square shrink-0" (click)="addChannel()">
             <svg lucidePlus></svg>
-        </button>
+        </button> -->
+        <app-modal [header]="modalHeader()" [label]="modalLabel()" modalTriggerStyling="btn btn-square shrink-0" (submitted)="addChannel($event)" >
+            <svg lucidePlus></svg>
+        </app-modal>
     </div>
 
 
